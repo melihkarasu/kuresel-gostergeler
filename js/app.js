@@ -1,3 +1,13 @@
+/* Standalone Runtime Shim (kuresel-gostergeler) — zero-backend, zero-login, localStorage-only via VibeRuntime */
+window.__VIBE_STANDALONE__ = true;
+window.__VIBE_APP_ID__ = "kuresel-gostergeler";
+if (typeof window.isLoggedIn !== 'function') window.isLoggedIn = function () { return false; };
+if (typeof window.getCurrentUser !== 'function') window.getCurrentUser = function () { return null; };
+if (typeof window.syncAppUserData !== 'function') window.syncAppUserData = async function () { return null; };
+if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async function (aid, k, v) {
+  return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
+};
+
 const COUNTRY_META = {
           TUR: { name: 'Türkiye', flag: '🇹🇷', color: '#ef4444' },
           DEU: { name: 'Almanya', flag: '🇩🇪', color: '#eab308' },
@@ -13,12 +23,13 @@ const COUNTRY_META = {
         };
 
         const INDICATORS = {
-          'NY.GDP.PCAP.KD': { name: 'Kişi Başına GSYİH', unit: 'Sabit 2015 USD ($)', icon: '💰', decimals: 0 },
-          'SP.DYN.LE00.IN': { name: 'Beklenen Yaşam Süresi', unit: 'Yıl', icon: '⏳', decimals: 1 },
-          'FP.CPI.TOTL.ZG': { name: 'TÜFE Enflasyon Oranı', unit: 'Yıllık %', icon: '📈', decimals: 1 },
-          'IT.NET.USER.ZS': { name: 'İnternet Kullanım Oranı', unit: '% Nüfus', icon: '🌐', decimals: 1 },
-          'EG.ELC.ACCS.ZS': { name: 'Elektrik Erişim Oranı', unit: '% Nüfus', icon: '⚡', decimals: 1 },
-          'EG.FEC.RNEW.ZS': { name: 'Yenilenebilir Enerji Payı', unit: '% Toplam', icon: '🌿', decimals: 1 }
+          'NY.GDP.PCAP.KD': { name: 'Kişi Başına GSYİH', unit: 'Sabit 2015 USD ($)', icon: '', decimals: 0 },
+          'SP.DYN.LE00.IN': { name: 'Beklenen Yaşam Süresi', unit: 'Yıl', icon: '', decimals: 1 },
+          'FP.CPI.TOTL.ZG': { name: 'TÜFE Enflasyon Oranı', unit: 'Yıllık %', icon: '', decimals: 1 },
+          'IT.NET.USER.ZS': { name: 'İnternet Kullanım Oranı', unit: '% Nüfus', icon: '', decimals: 1 },
+          'EG.ELC.ACCS.ZS': { name: 'Elektrik Erişim Oranı', unit: '% Nüfus', icon: '', decimals: 1 },
+          'EG.FEC.RNEW.ZS': { name: 'Yenilenebilir Enerji Payı', unit: '% Toplam', icon: '', decimals: 1 },
+          'EN.ATM.CO2E.PC': { name: 'Kişi Başına Karbon Salımı', unit: 'Ton / Kişi', icon: '', decimals: 2 }
         };
 
         let activeIndicator = 'NY.GDP.PCAP.KD';
@@ -49,13 +60,13 @@ const COUNTRY_META = {
         function renderSelectedTags() {
           const container = document.getElementById('selected-countries-tags');
           container.innerHTML = selectedCountries.map(code => {
-            const m = COUNTRY_META[code] || { name: code, flag: '🌐', color: '#94a3b8' };
+            const m = COUNTRY_META[code] || { name: code, flag: '', color: '#94a3b8' };
             const isTr = (code === 'TUR');
             return `
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm" style="background-color: ${m.color}15; border-color: ${m.color}60; color: ${m.color};">
                 <span>${m.flag}</span>
                 <span>${m.name}</span>
-                <button onclick="toggleCountry('${code}')" class="ml-1 opacity-70 hover:opacity-100 font-bold">✕</button>
+                <button onclick="toggleCountry('${code}')" class="ml-1 opacity-70 hover:opacity-100 font-bold"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
               </span>
             `;
           }).join('');
@@ -74,29 +85,27 @@ const COUNTRY_META = {
             'FP.CPI.TOTL.ZG': 'ind-cpi',
             'IT.NET.USER.ZS': 'ind-net',
             'EG.ELC.ACCS.ZS': 'ind-elc',
-            'EG.FEC.RNEW.ZS': 'ind-renew'
+            'EG.FEC.RNEW.ZS': 'ind-renew',
           };
           const activeBtn = document.getElementById(map[indKey]);
           if (activeBtn) {
             activeBtn.className = 'ind-btn p-3 rounded-2xl bg-blue-600 text-white font-bold text-xs transition shadow text-left flex flex-col justify-between';
           }
 
-          document.getElementById('chart-main-title').innerText = `${name} Tarihsel Trendi (1995 - 2024)`;
+          document.getElementById('chart-main-title').innerText = `${name} Tarihsel Trendi (1995 - ${new Date().getFullYear()})`;
           document.getElementById('chart-sub-title').innerText = `Birim: ${unit}`;
 
           loadIndicatorData();
         }
 
         // 3. Veri Çekme (World Bank API)
-        const DATA_END_YEAR = new Date().getFullYear(); // Veriler otomatik olarak güncel yıla kadar çekilir
-
         async function loadIndicatorData() {
           showLoading(true);
           currentRawData = {};
 
           try {
             const countriesParam = selectedCountries.join(';');
-            const url = `https://api.worldbank.org/v2/country/${countriesParam}/indicator/${activeIndicator}?format=json&date=1995:${DATA_END_YEAR}&per_page=300`;
+            const url = `https://api.worldbank.org/v2/country/${countriesParam}/indicator/${activeIndicator}?format=json&date=1995:2026&per_page=300`;
             
             const res = await fetch(url);
             const data = await res.json();
@@ -144,7 +153,7 @@ const COUNTRY_META = {
           const indMeta = INDICATORS[activeIndicator] || { decimals: 1, unit: '' };
 
           container.innerHTML = selectedCountries.map(code => {
-            const m = COUNTRY_META[code] || { name: code, flag: '🌐', color: '#3b82f6' };
+            const m = COUNTRY_META[code] || { name: code, flag: '', color: '#3b82f6' };
             const series = currentRawData[code] || [];
             const latest = series.length > 0 ? series[series.length - 1] : null;
             const oldest = series.length > 5 ? series[series.length - 6] : (series[0] || null);
@@ -158,12 +167,12 @@ const COUNTRY_META = {
               <div class="p-5 rounded-2xl bg-white border border-mistral-hairline shadow flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-2">
-                    <span class="flex items-center gap-1.5 font-bold text-xs text-white">
+                    <span class="flex items-center gap-1.5 font-bold text-xs text-mistral-ink">
                       <span>${m.flag}</span> ${m.name}
                     </span>
                     <span class="text-[10px] text-mistral-slate font-mono">${latest ? latest.year : '-'}</span>
                   </div>
-                  <div class="text-2xl font-black text-white font-mono mt-1" style="color: ${m.color}">
+                  <div class="text-2xl font-black text-mistral-ink font-mono mt-1" style="color: ${m.color}">
                     ${latest ? latest.value.toLocaleString('tr-TR', { maximumFractionDigits: indMeta.decimals }) : '-'}
                   </div>
                   <p class="text-[11px] text-mistral-slate mt-1">
@@ -172,7 +181,7 @@ const COUNTRY_META = {
                 </div>
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3 text-xs">
                   <span class="text-[10px] text-mistral-slate">Son 5 Yıl Değişimi:</span>
-                  <span class="font-mono font-bold ${changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                  <span class="font-mono font-bold ${changePct >= 0 ? 'text-emerald-700' : 'text-rose-400'}">
                     ${changePct >= 0 ? '+' : ''}%${changePct.toFixed(1)}
                   </span>
                 </div>
@@ -312,7 +321,7 @@ const COUNTRY_META = {
           link.click();
           document.body.removeChild(link);
 
-          showToast('✓ Veri tablosu CSV olarak indirildi!');
+          showToast('Veri tablosu CSV olarak indirildi!');
         }
 
         function showToast(msg) {
