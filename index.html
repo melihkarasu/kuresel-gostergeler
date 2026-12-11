@@ -32,7 +32,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button onclick="exportDataCSV()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink text-xs font-bold transition flex items-center gap-1.5 border border-mistral-hairline">
+          <button data-vibe-onclick="exportDataCSV" class="px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink text-xs font-bold transition flex items-center gap-1.5 border border-mistral-hairline">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span> Verileri İndir (.csv)
           </button>
         </div>
@@ -47,27 +47,27 @@
             Kalkınma & Refah Göstergesi
           </label>
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-            <button onclick="setIndicator('NY.GDP.PCAP.KD', 'Kişi Başına GSYİH', 'Sabit 2015 USD ($)')" id="ind-gdp" class="ind-btn p-3 rounded-2xl bg-blue-600 text-white font-bold text-xs transition shadow text-left flex flex-col justify-between">
+            <button data-vibe-onclick="setIndicator|s:TlkuR0RQLlBDQVAuS0Q=|s:S2nFn2kgQmHFn8SxbmEgR1NZxLBI|s:U2FiaXQgMjAxNSBVU0QgKCQp" id="ind-gdp" class="ind-btn p-3 rounded-2xl bg-blue-600 text-white font-bold text-xs transition shadow text-left flex flex-col justify-between">
               <span class="text-lg mb-1"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
               <span>Kişi Başı GSYİH</span>
             </button>
-            <button onclick="setIndicator('SP.DYN.LE00.IN', 'Beklenen Yaşam Süresi', 'Yıl')" id="ind-life" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
+            <button data-vibe-onclick="setIndicator|s:U1AuRFlOLkxFMDAuSU4=|s:QmVrbGVuZW4gWWHFn2FtIFPDvHJlc2k=|s:WcSxbA==" id="ind-life" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
               <span class="text-lg mb-1"></span>
               <span>Yaşam Süresi</span>
             </button>
-            <button onclick="setIndicator('FP.CPI.TOTL.ZG', 'TÜFE Enflasyon Oranı', 'Yıllık %')" id="ind-cpi" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
+            <button data-vibe-onclick="setIndicator|s:RlAuQ1BJLlRPVEwuWkc=|s:VMOcRkUgRW5mbGFzeW9uIE9yYW7EsQ==|s:WcSxbGzEsWsgJQ==" id="ind-cpi" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
               <span class="text-lg mb-1"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
               <span>Enflasyon (%)</span>
             </button>
-            <button onclick="setIndicator('IT.NET.USER.ZS', 'İnternet Erişim Oranı', '% Nüfus')" id="ind-net" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
+            <button data-vibe-onclick="setIndicator|s:SVQuTkVULlVTRVIuWlM=|s:xLBudGVybmV0IEVyacWfaW0gT3JhbsSx|s:JSBOw7xmdXM=" id="ind-net" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
               <span class="text-lg mb-1"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
               <span>İnternet Erişimi</span>
             </button>
-            <button onclick="setIndicator('EG.ELC.ACCS.ZS', 'Elektrik Erişim Oranı', '% Nüfus')" id="ind-elc" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
+            <button data-vibe-onclick="setIndicator|s:RUcuRUxDLkFDQ1MuWlM=|s:RWxla3RyaWsgRXJpxZ9pbSBPcmFuxLE=|s:JSBOw7xmdXM=" id="ind-elc" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
               <span class="text-lg mb-1"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
               <span>Elektrik Erişimi</span>
             </button>
-            <button onclick="setIndicator('EG.FEC.RNEW.ZS', 'Yenilenebilir Enerji Payı', '% Toplam')" id="ind-renew" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
+            <button data-vibe-onclick="setIndicator|s:RUcuRkVDLlJORVcuWlM=|s:WWVuaWxlbmViaWxpciBFbmVyamkgUGF5xLE=|s:JSBUb3BsYW0=" id="ind-renew" class="ind-btn p-3 rounded-2xl bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink font-semibold text-xs transition text-left flex flex-col justify-between">
               <span class="text-lg mb-1"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
               <span>Yenilenebilir Enerji</span>
             </button>
@@ -89,14 +89,14 @@
           <!-- Hızlı Ülke Ekleme Butonları -->
           <div class="flex flex-wrap items-center gap-1.5 text-xs pt-1">
             <span class="text-mistral-stone text-[11px] mr-1">Hızlı Ekle:</span>
-            <button onclick="toggleCountry('DEU')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇩🇪 Almanya</button>
-            <button onclick="toggleCountry('USA')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇺🇸 ABD</button>
-            <button onclick="toggleCountry('GBR')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇬🇧 Birleşik Krallık</button>
-            <button onclick="toggleCountry('JPN')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇯🇵 Japonya</button>
-            <button onclick="toggleCountry('KOR')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇰🇷 G. Kore</button>
-            <button onclick="toggleCountry('CHN')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇨🇳 Çin</button>
-            <button onclick="toggleCountry('AZE')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇦🇿 Azerbaycan</button>
-            <button onclick="toggleCountry('BRA')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇧🇷 Brezilya</button>
+            <button data-vibe-onclick="toggleCountry|s:REVV" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇩🇪 Almanya</button>
+            <button data-vibe-onclick="toggleCountry|s:VVNB" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇺🇸 ABD</button>
+            <button data-vibe-onclick="toggleCountry|s:R0JS" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇬🇧 Birleşik Krallık</button>
+            <button data-vibe-onclick="toggleCountry|s:SlBO" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇯🇵 Japonya</button>
+            <button data-vibe-onclick="toggleCountry|s:S09S" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇰🇷 G. Kore</button>
+            <button data-vibe-onclick="toggleCountry|s:Q0hO" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇨🇳 Çin</button>
+            <button data-vibe-onclick="toggleCountry|s:QVpF" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇦🇿 Azerbaycan</button>
+            <button data-vibe-onclick="toggleCountry|s:QlJB" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">🇧🇷 Brezilya</button>
           </div>
         </div>
 
