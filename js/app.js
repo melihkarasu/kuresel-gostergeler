@@ -69,17 +69,17 @@ const COUNTRY_META = {
 
         function renderSelectedTags() {
           const container = document.getElementById('selected-countries-tags');
-          container.innerHTML = selectedCountries.map(code => {
+          window.vibeSetHTML(container, selectedCountries.map(code => {
             const m = COUNTRY_META[code] || { name: code, flag: '', color: '#94a3b8' };
             const isTr = (code === 'TUR');
             return `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm" style="background-color: ${m.color}15; border-color: ${m.color}60; color: ${m.color};">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm" data-vibe-bg="${m.color}15" data-vibe-border-color="${m.color}60" data-vibe-color="${m.color}">
                 <span>${m.flag}</span>
-                <span>${m.name}</span>
+                <span>${escapeHtml(m.name)}</span>
                 <button data-vibe-onclick="toggleCountry|t:${code}" class="ml-1 opacity-70 hover:opacity-100 font-bold"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
               </span>
             `;
-          }).join('');
+          }).join(''));
         }
 
         // 2. Gösterge Seçimi
@@ -162,7 +162,7 @@ const COUNTRY_META = {
           const container = document.getElementById('latest-stats-cards');
           const indMeta = INDICATORS[activeIndicator] || { decimals: 1, unit: '' };
 
-          container.innerHTML = selectedCountries.map(code => {
+          window.vibeSetHTML(container, selectedCountries.map(code => {
             const m = COUNTRY_META[code] || { name: code, flag: '', color: '#3b82f6' };
             const series = currentRawData[code] || [];
             const latest = series.length > 0 ? series[series.length - 1] : null;
@@ -182,7 +182,7 @@ const COUNTRY_META = {
                     </span>
                     <span class="text-[10px] text-mistral-slate font-mono">${latest ? latest.year : '-'}</span>
                   </div>
-                  <div class="text-2xl font-black text-mistral-ink font-mono mt-1" style="color: ${m.color}">
+                  <div class="text-2xl font-black text-mistral-ink font-mono mt-1" data-vibe-color="${m.color}">
                     ${latest ? latest.value.toLocaleString('tr-TR', { maximumFractionDigits: indMeta.decimals }) : '-'}
                   </div>
                   <p class="text-[11px] text-mistral-slate mt-1">
@@ -197,7 +197,7 @@ const COUNTRY_META = {
                 </div>
               </div>
             `;
-          }).join('');
+          }).join(''));
         }
 
         function renderChart() {
@@ -277,10 +277,10 @@ const COUNTRY_META = {
           const tbody = document.getElementById('table-body-rows');
           const indMeta = INDICATORS[activeIndicator] || { decimals: 1 };
 
-          headerRow.innerHTML = '<th class="pb-2.5">Yıl</th>' + selectedCountries.map(c => {
+          window.vibeSetHTML(headerRow, '<th class="pb-2.5">Yıl</th>' + selectedCountries.map(c => {
             const m = COUNTRY_META[c] || { name: c, flag: '' };
             return `<th class="pb-2.5 text-right">${m.flag} ${m.name}</th>`;
-          }).join('');
+          }).join(''));
 
           // Yılları tersten listele (en yeni üstte)
           const allYearsSet = new Set();
@@ -289,7 +289,7 @@ const COUNTRY_META = {
           });
           const sortedYears = Array.from(allYearsSet).sort((a,b) => b - a);
 
-          tbody.innerHTML = sortedYears.map(yr => {
+          window.vibeSetHTML(tbody, sortedYears.map(yr => {
             return `
               <tr class="hover:bg-mistral-cream transition">
                 <td class="py-2 text-mistral-slate font-bold">${yr}</td>
@@ -300,7 +300,7 @@ const COUNTRY_META = {
                 }).join('')}
               </tr>
             `;
-          }).join('');
+          }).join(''));
         }
 
         // 5. CSV Dışa Aktarma
